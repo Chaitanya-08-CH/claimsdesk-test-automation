@@ -41,7 +41,7 @@ This is a test suite for ClaimsDesk, an insurance claims app with real business 
 - FR3: **Contract tests** check API responses against the published OpenAPI file.
 - FR4: **Browser tests** cover the four ClaimsDesk journeys, edit conflicts, and loading, empty and error states.
 - FR5: **Accessibility checks** run on every screen. Any serious or critical issue fails the run.
-- FR6: **Performance smoke test** checks the claims list against the ClaimsDesk target. It runs nightly, not on pull requests.
+- FR6: **Performance smoke test** checks the claims list against the ClaimsDesk target. It runs every week, not on pull requests.
 - FR7: Tests carry tags: `@smoke`, `@api`, `@ui`, `@permissions`, `@contract`, `@a11y`.
 - FR8: Each test names the ClaimsDesk requirement it covers, such as `FR7`. A script lists requirements with no test.
 - FR9: **Bug check:** at least 12 planted bugs, each a small patch with a description and the tests expected to catch it.
@@ -97,15 +97,17 @@ Native mobile, visual comparison, large load tests, penetration testing, testing
 
 ## 16. Assumptions
 
-- A1: ClaimsDesk 1.0.0 exists as a versioned image before the full suite is finished.
+- A1: ClaimsDesk 1.0.0 is finished before the full suite is finished.
 - A2: The same person builds both projects, so planted bugs are chosen from realistic mistakes and recorded before the tests are tuned.
 
-## 17. Decisions needing approval
+## 17. Decisions
+
+The recommended choices were approved on 2026-12-23. D3 waits until the repository is public, because GitHub Pages needs that on a free plan.
 
 | # | Decision | Recommended |
 |---|---|---|
 | D1 | Test ClaimsDesk, or a public demo site? | ClaimsDesk: real rules, full control and a linked story |
 | D2 | Separate repository? | Yes, it can be read and pinned on its own |
 | D3 | Publish reports on GitHub Pages? | Yes, since all data is synthetic |
-| D4 | Include the performance smoke test? | Yes, nightly only |
+| D4 | Include the performance smoke test? | Yes, every week, not on pull requests |
 | D5 | License | MIT |

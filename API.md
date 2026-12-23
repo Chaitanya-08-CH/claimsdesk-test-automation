@@ -15,7 +15,7 @@ This project exposes no API. It uses the ClaimsDesk API, whose source of truth i
 
 | Group | Must include |
 |---|---|
-| Auth | Wrong password, lockout, expired session, deactivated user, missing antiforgery token |
+| Auth | Wrong password, lockout, ended session, deactivated user, missing antiforgery token |
 | Policies | Search, no result, contact details not returned |
 | Claims | Date rules, filters, paging limits, unknown filter value |
 | Status changes | Every allowed and refused pair, 412 and 428 |
@@ -26,15 +26,18 @@ This project exposes no API. It uses the ClaimsDesk API, whose source of truth i
 
 Self-approval can't be reached through normal use, because managers can't request payments. The test makes a request as a temporary adjuster, changes that user's role to manager as admin, and then tries to approve it.
 
+A session that expires after 30 idle minutes can't be tested from outside without waiting. ClaimsDesk's own tests cover it with a fake clock. Here, a browser test moves the page's clock to check the warning.
+
 ## 4. Permission table
 
-One data file lists every endpoint with the expected result for signed out, adjuster (owner), adjuster (not owner), manager and admin. Tests are generated from it. A script fails when the OpenAPI file contains an endpoint that the table lacks.
+One data file lists every endpoint with the expected result for signed out, adjuster (owner), adjuster (not owner), manager and admin. Tests are generated from it. A unit test fails when the OpenAPI file contains an endpoint that the table lacks.
 
 ## 5. Contract checks
 
 - Every API test response is checked against the schema for its status code.
 - Unknown fields fail the check, so an accidental data leak is noticed.
 - Errors must match the Problem Details format and use a documented code.
+- Differences that are known bugs are listed in `src/api/known-bugs.ts` and described in docs/known-bugs.md. A separate test fails on each.
 
 ## 6. Lists
 
@@ -47,7 +50,7 @@ Tests cover the first page, last page, a page past the end, `pageSize` 100 and 1
 
 ## 8. Rate limits
 
-ClaimsDesk allows 10 sign-ins per minute per address. Roles sign in once per run and reuse the session. Tests that need extra sign-ins run in one single-worker group that stays under the limit, and the rate limit test runs last in that group.
+ClaimsDesk allows 10 sign-ins per minute per address. The main copy has this limit lifted, so any test can create and sign in its own users. The quiet copy keeps it, and its last test uses it up.
 
 ## 9. External services
 
@@ -55,7 +58,7 @@ ClaimsDesk allows 10 sign-ins per minute per address. Roles sign in once per run
 |---|---|---|
 | GitHub Actions | Runs the suite | Read repository contents |
 | GitHub Pages | Publishes the report from `main` | Pages write and ID token, in the publish job only |
-| Container registry | Pulls the ClaimsDesk image | Read |
+| ClaimsDesk repository | Source of the app under test | Read |
 
 There are no webhooks.
 

@@ -39,8 +39,9 @@ Builders call the API as the correct role. They return the created objects and n
 
 - Descriptions start with a unique run and test ID, so searches find only a test's own data.
 - Coverage applies per claim, so tests may share a seeded policy.
-- Overview figures cover all claims. Those tests run in a separate, single-worker group and compare before and after values.
+- Overview figures cover all claims. Those tests run in a separate, single-worker group on a second copy of ClaimsDesk and compare before and after values.
 - Claims can't be deleted by design. A clean state comes from recreating the container's database.
+- Payments still waiting at the end of a test are rejected, so the approval list doesn't grow.
 
 ## 6. Result files
 
@@ -53,7 +54,7 @@ Builders call the API as the correct role. They return the created objects and n
 | durationMs | number | 0 or more |
 | results | array | one entry per test and browser |
 
-Each result: `title`, `area`, `browser`, `status` (`passed`, `failed`, `flaky` or `skipped`), `durationMs`, `requirements` (list).
+Each result: `title`, `area`, `browser`, `status` (`passed`, `failed`, `flaky`, `skipped` or `known`), `durationMs`, `requirements` (list), and for a failed test `failure` (`assertion` or `other`). `known` is a test that fails as expected because of a bug in docs/known-bugs.md.
 
 ### bugs.json
 | Field | Type | Rules |
@@ -63,6 +64,9 @@ Each result: `title`, `area`, `browser`, `status` (`passed`, `failed`, `flaky` o
 | requirement | string | ClaimsDesk requirement it breaks |
 | status | string | `caught`, `missed` or `invalid` |
 | caughtBy | array | test titles, not empty when caught |
+| reason | string | why it is invalid |
+
+The file also holds `claimsdeskVersion`, `commit` and `startedAt`. The summary fails when the two files are about different commits.
 
 Both files are checked against a schema before the summary is written.
 

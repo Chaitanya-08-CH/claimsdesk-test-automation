@@ -46,6 +46,16 @@ test.describe('overview', { tag: ['@api', '@FR11'] }, () => {
   });
 });
 
+test('the last page holds the rest of the claims', { tag: ['@api', '@FR1'] }, async ({ team }) => {
+  const list = async (page: number) =>
+    (await team.owner.get<Page>(`/claims?pageSize=30&page=${page}`)).body;
+  const { total } = await list(1);
+  const last = Math.ceil(total / 30);
+
+  expect((await list(last)).items).toHaveLength(total - 30 * (last - 1));
+  expect((await list(last + 1)).items).toEqual([]);
+});
+
 test(
   'the last active admin cannot be deactivated or change role',
   { tag: ['@api', '@FR13'] },

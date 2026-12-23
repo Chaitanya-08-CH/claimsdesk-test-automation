@@ -39,10 +39,12 @@ test('money is added in whole cents', () => {
 });
 
 test('requirements are read from the ClaimsDesk PRD', () => {
-  const prd = 'Text\n- FR1: First rule.\n- NFR2: Second: rule.\n- US1: A story.\nFR3 in passing.';
+  const prd =
+    'Text\n- FR1: First rule.\n- NFR2: Second: rule.\n- FR3: Only these:\n- US1: A story.\nFR3 in passing.';
   assert.deepEqual(readRequirements(prd), [
     { id: 'FR1', text: 'First rule.' },
     { id: 'NFR2', text: 'Second: rule.' },
+    { id: 'FR3', text: 'Only these (listed in the ClaimsDesk PRD).' },
   ]);
 });
 

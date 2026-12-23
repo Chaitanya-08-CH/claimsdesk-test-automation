@@ -37,9 +37,9 @@ One column, up to 960 px wide. Steps: 4, 8, 16, 24, 40 px. No cards or shadows. 
 1. Verdict sentence: "Passed: 214 tests, 0 failed, 1 flaky."
 2. Run facts: ClaimsDesk version, commit, date, duration, browsers.
 3. Results by area.
-4. Planted bugs: description, caught or missed, and by which test.
+4. Planted bugs: description with a link to the patch, caught or missed, and by which test.
 5. Requirement coverage, gaps first.
-6. Flaky tests.
+6. Flaky tests and known failures.
 
 The numbers above are examples of format, not results.
 
@@ -49,7 +49,7 @@ The numbers above are examples of format, not results.
 |---|---|
 | Verdict | One sentence and a text label. Shown as failed if anything failed, is missing or is invalid |
 | Result table | Counts right-aligned; words, not only colour |
-| Status word | Passed, Failed, Flaky, Not run, Caught, Missed, Invalid |
+| Status word | Passed, Failed, Flaky, Not run, Caught, Missed, Invalid, No test, Checked elsewhere |
 | Link to proof | Goes to the Playwright report, trace or patch file |
 
 ## 6. Navigation and forms

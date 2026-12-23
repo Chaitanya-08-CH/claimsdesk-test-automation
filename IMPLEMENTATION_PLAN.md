@@ -8,7 +8,7 @@ This project depends on ClaimsDesk. The table shows how early each phase can sta
 | 3 | Phase 5 finished (payments) |
 | 4 to 7 | Version 1.0.0 |
 
-Before version 1.0.0, pin a pre-release image.
+**Status, 2026-12-23:** all phases are built against ClaimsDesk 1.0.0. The differences from this plan are described in ARCHITECTURE.md: the app is built from the pinned commit, sessions stay in memory, there are 18 planted bugs instead of 12, and the slow checks run weekly instead of nightly.
 
 ## Phase 1: Foundation
 - **Goal:** one command starts ClaimsDesk and runs a passing test.
