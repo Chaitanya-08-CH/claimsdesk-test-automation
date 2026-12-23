@@ -1,9 +1,5 @@
 name: Prepare ClaimsDesk
 description: Installs the test tools and fetches the pinned ClaimsDesk source.
-inputs:
-  key:
-    description: Read-only deploy key for the ClaimsDesk repository. Empty when it is public.
-    default: ''
 runs:
   using: composite
   steps:
@@ -21,7 +17,6 @@ runs:
         repository: ${{ github.repository_owner }}/claimsdesk
         ref: ${{ steps.pinned.outputs.commit }}
         path: .claimsdesk/source
-        ssh-key: ${{ inputs.key }}
         persist-credentials: false
     - run: echo "CLAIMSDESK_SOURCE=$PWD/.claimsdesk/source" >> "$GITHUB_ENV"
       shell: bash

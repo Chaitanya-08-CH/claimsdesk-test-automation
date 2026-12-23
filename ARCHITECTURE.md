@@ -125,7 +125,7 @@ Unit tests cover the summary generator, the coverage rules, the contract checker
 
 ## 13. Running and publishing
 
-One job runs the whole suite. It takes about a minute, so splitting it would cost more than it saves. The Monday run and runs on request add the bug check and the speed test, and build the summary page from the results. The page is always kept as a download and goes to GitHub Pages when the repository is public.
+One job runs the whole suite. It takes about a minute, so splitting it would cost more than it saves. The Monday run and runs on request add the bug check and the speed test, and build the summary page from the results. The page is published on GitHub Pages and kept as a download for 30 days.
 
 ## 14. Later, not now
 

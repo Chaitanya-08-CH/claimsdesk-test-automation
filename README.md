@@ -21,7 +21,7 @@ It has already paid for itself: it found [three real defects](docs/known-bugs.md
 
 ## Run it
 
-You need Docker, Git and Node 22.18 or newer, and read access to the ClaimsDesk repository.
+You need Docker, Git and Node 22.18 or newer.
 
 ```bash
 npm ci
@@ -69,9 +69,7 @@ A bug counts as caught only when a listed test fails on an expectation. A crash,
 
 ## On GitHub
 
-Every push and pull request runs the linter, the unit tests and the full suite. Every Monday, and on request, the bug check and the speed test run too, and the summary page is built.
-
-The jobs that need ClaimsDesk start only when the repository variable `CLAIMSDESK_READABLE` is `true`. While ClaimsDesk is private, they also need a read-only deploy key for it in the secret `CLAIMSDESK_KEY`.
+Every push and pull request runs the linter, the unit tests and the full suite. Every Monday, and on request, the bug check and the speed test run too, and the summary page is published at [chaitanya-08-ch.github.io/claimsdesk-test-automation](https://chaitanya-08-ch.github.io/claimsdesk-test-automation/).
 
 ## Documents
 

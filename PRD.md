@@ -102,7 +102,7 @@ Native mobile, visual comparison, large load tests, penetration testing, testing
 
 ## 17. Decisions
 
-The recommended choices were approved on 2026-12-23. D3 waits until the repository is public, because GitHub Pages needs that on a free plan.
+The recommended choices were approved on 2026-12-23.
 
 | # | Decision | Recommended |
 |---|---|---|
