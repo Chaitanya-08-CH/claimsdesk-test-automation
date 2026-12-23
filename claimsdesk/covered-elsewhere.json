@@ -1,0 +1,4 @@
+{
+  "NFR1": "Checked by the performance test in performance/, which runs nightly on its own ClaimsDesk with 10,000 claims.",
+  "NFR3": "Every run starts ClaimsDesk with its own compose file first, so nothing here can pass when that fails."
+}
