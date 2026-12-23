@@ -1,0 +1,16 @@
+diff --git a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+index bb11bd4..8eb06c2 100644
+--- a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
++++ b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+@@ -212,11 +212,6 @@ public sealed class ClaimCommands(AppDbContext db, ClaimQueries queries, TimePro
+             return Failure.NotOwner;
+         }
+ 
+-        if (claim.Version != version)
+-        {
+-            return Failure.Conflict;
+-        }
+-
+         if (await change(claim) is { } error)
+         {
+             return error;

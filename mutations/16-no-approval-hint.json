@@ -1,5 +1,5 @@
 {
   "description": "The payment form no longer says that a manager must approve a large amount",
   "requirement": "FR6",
-  "tests": []
+  "tests": ["the payment form › says before sending whether a manager must approve"]
 }

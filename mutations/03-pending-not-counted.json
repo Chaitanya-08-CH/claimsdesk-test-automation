@@ -1,5 +1,8 @@
 {
   "description": "Payments waiting for approval are left out of the coverage total",
   "requirement": "FR7",
-  "tests": []
+  "tests": [
+    "coverage › a payment that waits for approval already uses coverage",
+    "coverage › simultaneous payments never pass the coverage limit"
+  ]
 }

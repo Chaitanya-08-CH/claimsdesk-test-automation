@@ -1,0 +1,17 @@
+diff --git a/src/web/src/features/claims/PaymentPanel.tsx b/src/web/src/features/claims/PaymentPanel.tsx
+index 6775e60..1586e6f 100644
+--- a/src/web/src/features/claims/PaymentPanel.tsx
++++ b/src/web/src/features/claims/PaymentPanel.tsx
+@@ -166,12 +166,6 @@ function PaymentForm({ claim, onClose }: { claim: Claim; onClose: () => void })
+         field={bind('amount')}
+       />
+       <div role="status">
+-        {needsApproval && !bind('amount').error && (
+-          <p>
+-            This needs manager approval, because it is over your limit of{' '}
+-            {formatMoney(me.paymentLimit)}.
+-          </p>
+-        )}
+       </div>
+       <TextField label="Reason" maxLength={500} field={bind('reason')} />
+       <div className={ui.buttons}>

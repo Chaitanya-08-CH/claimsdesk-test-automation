@@ -1,5 +1,5 @@
 {
   "description": "Changing a password leaves other devices signed in",
   "requirement": "FR14",
-  "tests": []
+  "tests": ["changing a password › signs out other devices and keeps this one"]
 }

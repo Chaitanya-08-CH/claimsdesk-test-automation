@@ -1,0 +1,14 @@
+diff --git a/src/ClaimsDesk.Api/Features/Auth/AuthService.cs b/src/ClaimsDesk.Api/Features/Auth/AuthService.cs
+index 227fd29..72fca00 100644
+--- a/src/ClaimsDesk.Api/Features/Auth/AuthService.cs
++++ b/src/ClaimsDesk.Api/Features/Auth/AuthService.cs
+@@ -116,7 +116,8 @@ public sealed class AuthService(
+                     : "This is not your current password.");
+         }
+ 
+-        (await users.ChangePasswordAsync(user, currentPassword, newPassword)).ThrowIfFailed();
++        user.PasswordHash = users.PasswordHasher.HashPassword(user, newPassword);
++        (await users.UpdateAsync(user)).ThrowIfFailed();
+         var session = await http.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+         await StartSessionAsync(
+             http, user, current.Role,

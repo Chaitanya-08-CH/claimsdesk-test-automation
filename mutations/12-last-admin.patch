@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Features/Users/UserService.cs b/src/ClaimsDesk.Api/Features/Users/UserService.cs
+index 3f77874..8b48818 100644
+--- a/src/ClaimsDesk.Api/Features/Users/UserService.cs
++++ b/src/ClaimsDesk.Api/Features/Users/UserService.cs
+@@ -128,7 +128,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> users)
+         }
+ 
+         var losesAdmin = oldRole == Roles.Admin && user.IsActive && !(role == Roles.Admin && isActive);
+-        if (losesAdmin && await db.InRole(Roles.Admin).CountAsync(u => u.IsActive, cancellationToken) == 1)
++        if (losesAdmin && await db.InRole(Roles.Admin).CountAsync(u => u.IsActive, cancellationToken) == 0)
+         {
+             return LastAdmin;
+         }

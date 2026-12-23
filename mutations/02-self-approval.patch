@@ -1,0 +1,28 @@
+diff --git a/src/ClaimsDesk.Api/Data/Migrations/20261223084901_Initial.cs b/src/ClaimsDesk.Api/Data/Migrations/20261223084901_Initial.cs
+index 7a8b7d2..d3f4bf9 100644
+--- a/src/ClaimsDesk.Api/Data/Migrations/20261223084901_Initial.cs
++++ b/src/ClaimsDesk.Api/Data/Migrations/20261223084901_Initial.cs
+@@ -330,7 +330,6 @@ namespace ClaimsDesk.Api.Data.Migrations
+                     table.CheckConstraint("ck_payments_amount", "amount > 0");
+                     table.CheckConstraint("ck_payments_decided_at", "(status = 'PendingApproval') = (decided_at IS NULL)");
+                     table.CheckConstraint("ck_payments_decided_by", "CASE status WHEN 'PendingApproval' THEN decided_by IS NULL WHEN 'Rejected' THEN decided_by IS NOT NULL ELSE true END");
+-                    table.CheckConstraint("ck_payments_not_self_decided", "decided_by <> requested_by");
+                     table.CheckConstraint("ck_payments_rejection_reason", "(status = 'Rejected') = (rejection_reason IS NOT NULL)");
+                     table.CheckConstraint("ck_payments_status", "status IN ('PendingApproval', 'Approved', 'Rejected')");
+                     table.ForeignKey(
+diff --git a/src/ClaimsDesk.Api/Domain/Payment.cs b/src/ClaimsDesk.Api/Domain/Payment.cs
+index 9c36ad0..cafb657 100644
+--- a/src/ClaimsDesk.Api/Domain/Payment.cs
++++ b/src/ClaimsDesk.Api/Domain/Payment.cs
+@@ -44,11 +44,6 @@ public sealed class Payment
+ 
+     private RuleError? Decide(Guid managerId, DateTimeOffset now, PaymentStatus outcome, string? reason)
+     {
+-        if (managerId == RequestedBy)
+-        {
+-            return RuleError.SelfApproval;
+-        }
+-
+         if (Status != PaymentStatus.PendingApproval)
+         {
+             return RuleError.AlreadyDecided;

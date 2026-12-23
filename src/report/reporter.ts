@@ -41,7 +41,8 @@ function toResult(test: TestCase): TestResult {
   const last = test.results.at(-1);
   const project = test.parent.project();
   return {
-    title: test.title,
+    // The first three parts are the run, the project and the file.
+    title: test.titlePath().slice(3).join(' › '),
     area: test.tags.find((tag) => tag in areas) ?? 'none',
     browser: project?.metadata.browser as string,
     status,

@@ -1,5 +1,5 @@
 {
   "description": "The last active admin can be deactivated",
   "requirement": "FR13",
-  "tests": []
+  "tests": ["the last active admin cannot be deactivated or change role"]
 }

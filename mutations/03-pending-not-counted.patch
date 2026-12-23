@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Domain/PaymentTotals.cs b/src/ClaimsDesk.Api/Domain/PaymentTotals.cs
+index dea0816..8fb1b6b 100644
+--- a/src/ClaimsDesk.Api/Domain/PaymentTotals.cs
++++ b/src/ClaimsDesk.Api/Domain/PaymentTotals.cs
+@@ -3,7 +3,7 @@ namespace ClaimsDesk.Api.Domain;
+ /// <summary>What has been promised on a claim so far. Rejected payments don't count.</summary>
+ public readonly record struct PaymentTotals(decimal Approved, decimal Pending)
+ {
+-    public decimal Committed => Approved + Pending;
++    public decimal Committed => Approved;
+ 
+     public static PaymentTotals Of(IEnumerable<Payment> payments)
+     {

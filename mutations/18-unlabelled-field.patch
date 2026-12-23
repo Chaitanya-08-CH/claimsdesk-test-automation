@@ -1,0 +1,35 @@
+diff --git a/src/web/src/features/claims/ClaimsPage.tsx b/src/web/src/features/claims/ClaimsPage.tsx
+index 2b78075..f467b3d 100644
+--- a/src/web/src/features/claims/ClaimsPage.tsx
++++ b/src/web/src/features/claims/ClaimsPage.tsx
+@@ -5,7 +5,7 @@ import { adjustersQuery, claimsQuery } from '../../api/queries.ts';
+ import { useMe } from '../../app/session.tsx';
+ import { Button, ButtonLink } from '../../components/Button.tsx';
+ import { DataTable, Pages } from '../../components/DataTable.tsx';
+-import { SelectField, TextField } from '../../components/Field.tsx';
++import { SelectField } from '../../components/Field.tsx';
+ import { Page } from '../../components/Page.tsx';
+ import { Empty, QueryView } from '../../components/States.tsx';
+ import ui from '../../components/ui.module.css';
+@@ -153,11 +153,15 @@ function SearchBox({ value, onSearch }: { value: string; onSearch: (text: string
+   }, [text, value, onSearch]);
+ 
+   return (
+-    <TextField
+-      label="Claim number or policyholder"
+-      type="search"
+-      maxLength={100}
+-      field={{ value: text, error: undefined, onChange: setText, onBlur: () => undefined }}
+-    />
++    <div className={ui.field}>
++      <span>Claim number or policyholder</span>
++      <input
++        type="search"
++        className={ui.control}
++        maxLength={100}
++        value={text}
++        onChange={(event) => setText(event.target.value)}
++      />
++    </div>
+   );
+ }

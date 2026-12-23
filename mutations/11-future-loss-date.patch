@@ -1,0 +1,15 @@
+diff --git a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+index bb11bd4..51a7e65 100644
+--- a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
++++ b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+@@ -22,10 +22,6 @@ public sealed class ClaimCommands(AppDbContext db, ClaimQueries queries, TimePro
+         {
+             validator.Add("lossDate", "Enter the date of the loss.");
+         }
+-        else if (lossDate > DateOnly.FromDateTime(now.UtcDateTime))
+-        {
+-            validator.Add("lossDate", "The loss date can't be in the future.");
+-        }
+ 
+         var policy = await db.Policies.AsNoTracking()
+             .SingleOrDefaultAsync(p => p.Id == request.PolicyId, cancellationToken);

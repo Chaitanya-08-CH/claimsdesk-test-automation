@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Features/Claims/ClaimEndpoints.cs b/src/ClaimsDesk.Api/Features/Claims/ClaimEndpoints.cs
+index ff998fa..f6b7eb2 100644
+--- a/src/ClaimsDesk.Api/Features/Claims/ClaimEndpoints.cs
++++ b/src/ClaimsDesk.Api/Features/Claims/ClaimEndpoints.cs
+@@ -101,7 +101,7 @@ public static class ClaimEndpoints
+             [FromHeader(Name = "If-Match")] string? ifMatch, CancellationToken cancellationToken) =>
+             ChangeAsync(response, ifMatch, version =>
+                 commands.ReopenAsync(id, version, body, CurrentUser.From(principal), cancellationToken)))
+-            .RequireAuthorization(Access.Manager)
++            .RequireAuthorization(Access.ClaimsTeam)
+             .Returns<ClaimDetail>(200, ReasonProblems);
+     }
+ 

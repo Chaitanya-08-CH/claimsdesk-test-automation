@@ -1,5 +1,5 @@
 {
   "description": "A loss date in the future is accepted",
   "requirement": "FR1",
-  "tests": []
+  "tests": ["registering a claim › refuses a loss date in the future"]
 }

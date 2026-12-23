@@ -1,0 +1,32 @@
+diff --git a/src/web/src/features/claims/ActionPanel.tsx b/src/web/src/features/claims/ActionPanel.tsx
+index f7b1736..d4dcaf4 100644
+--- a/src/web/src/features/claims/ActionPanel.tsx
++++ b/src/web/src/features/claims/ActionPanel.tsx
+@@ -1,7 +1,6 @@
+ import { useQuery, useQueryClient } from '@tanstack/react-query';
+ import { useState } from 'react';
+ import type { Schemas } from '../../api/client.ts';
+-import { ApiError } from '../../api/errors.ts';
+ import {
+   adjustersQuery,
+   changeClaim,
+@@ -77,18 +76,11 @@ export function ActionPanel({ current: { claim, etag } }: { current: ClaimWithTa
+     change.reset();
+     setOpen(null);
+   };
+-  const reload = async () => {
+-    await client.refetchQueries({ queryKey: claimQuery(claim.id).queryKey });
+-    close();
+-  };
+ 
+   const offered = buttons.filter(({ kind }) => claim.actions[kind]);
+   const blocked = offered.filter(({ kind }) => !claim.actions[kind]?.available);
+-  const hasConflict = change.error instanceof ApiError && change.error.status === 412;
+   const error = (
+-    <Alert message={formError(change.error)}>
+-      {hasConflict && <Button onClick={() => void reload()}>Reload claim</Button>}
+-    </Alert>
++    <Alert message={formError(change.error)} />
+   );
+ 
+   return (

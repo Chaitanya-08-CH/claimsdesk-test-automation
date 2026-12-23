@@ -1,5 +1,5 @@
 {
   "description": "A payment request no longer locks its claim, so simultaneous requests can pass the coverage check together",
   "requirement": "FR7",
-  "tests": []
+  "tests": ["coverage › simultaneous payments never pass the coverage limit"]
 }

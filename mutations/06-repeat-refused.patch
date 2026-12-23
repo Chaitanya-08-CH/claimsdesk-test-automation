@@ -1,0 +1,17 @@
+diff --git a/src/ClaimsDesk.Api/Features/Payments/PaymentService.cs b/src/ClaimsDesk.Api/Features/Payments/PaymentService.cs
+index 9552207..41f64d0 100644
+--- a/src/ClaimsDesk.Api/Features/Payments/PaymentService.cs
++++ b/src/ClaimsDesk.Api/Features/Payments/PaymentService.cs
+@@ -53,11 +53,7 @@ public sealed class PaymentService(AppDbContext db, ClaimQueries queries, TimePr
+             p => p.RequestedBy == current.Id && p.IdempotencyKey == key, cancellationToken);
+         if (earlier is not null)
+         {
+-            var same = earlier.ClaimId == claimId && earlier.Payee == payee
+-                && earlier.Amount == amount && earlier.Reason == reason;
+-            return same
+-                ? new SubmittedPayment(await queries.GetPaymentAsync(earlier, cancellationToken), Created: false)
+-                : KeyReused;
++            return KeyReused;
+         }
+ 
+         if (claim.AssignedTo != current.Id)

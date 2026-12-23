@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Features/Claims/ClaimLock.cs b/src/ClaimsDesk.Api/Features/Claims/ClaimLock.cs
+index aa629cc..463894b 100644
+--- a/src/ClaimsDesk.Api/Features/Claims/ClaimLock.cs
++++ b/src/ClaimsDesk.Api/Features/Claims/ClaimLock.cs
+@@ -19,7 +19,7 @@ public static class ClaimLock
+         }
+ 
+         var claims = await db.Claims
+-            .FromSql($"SELECT *, xmin FROM claims WHERE id = {claimId} FOR UPDATE")
++            .FromSql($"SELECT *, xmin FROM claims WHERE id = {claimId}")
+             .ToListAsync(cancellationToken);
+         return claims.SingleOrDefault();
+     }

@@ -1,0 +1,26 @@
+diff --git a/src/ClaimsDesk.Api/Features/Auth/SessionEvents.cs b/src/ClaimsDesk.Api/Features/Auth/SessionEvents.cs
+index 0ddb8e1..6aa6a8a 100644
+--- a/src/ClaimsDesk.Api/Features/Auth/SessionEvents.cs
++++ b/src/ClaimsDesk.Api/Features/Auth/SessionEvents.cs
+@@ -66,7 +66,7 @@ public sealed class SessionEvents(AppDbContext db, TimeProvider clock) : CookieA
+             select new { user.IsActive, user.SecurityStamp, Role = role.Name })
+             .SingleOrDefaultAsync(context.HttpContext.RequestAborted);
+ 
+-        if (account is not { IsActive: true, SecurityStamp: { } stamp, Role: { } roleName }
++        if (account is not { SecurityStamp: { } stamp, Role: { } roleName }
+             || stamp != context.Principal.FindFirstValue(StampClaim))
+         {
+             context.RejectPrincipal();
+diff --git a/src/ClaimsDesk.Api/Features/Users/UserService.cs b/src/ClaimsDesk.Api/Features/Users/UserService.cs
+index 3f77874..90e966b 100644
+--- a/src/ClaimsDesk.Api/Features/Users/UserService.cs
++++ b/src/ClaimsDesk.Api/Features/Users/UserService.cs
+@@ -135,7 +135,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> users)
+ 
+         user.DisplayName = name ?? user.DisplayName;
+         user.PaymentLimit = role == Roles.Adjuster ? limit ?? user.PaymentLimit : 0;
+-        var endSessions = user.IsActive && !isActive;
++        var endSessions = false;
+         user.IsActive = isActive;
+         if (role != oldRole)
+         {

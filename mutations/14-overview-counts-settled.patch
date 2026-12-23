@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Features/Overview/OverviewEndpoints.cs b/src/ClaimsDesk.Api/Features/Overview/OverviewEndpoints.cs
+index bbf2adc..309f92a 100644
+--- a/src/ClaimsDesk.Api/Features/Overview/OverviewEndpoints.cs
++++ b/src/ClaimsDesk.Api/Features/Overview/OverviewEndpoints.cs
+@@ -17,7 +17,7 @@ public sealed record OverviewResponse(
+ 
+ public sealed class OverviewService(AppDbContext db, ClaimQueries queries, TimeProvider clock)
+ {
+-    private static readonly ClaimStatus[] Open = [ClaimStatus.New, ClaimStatus.InReview];
++    private static readonly ClaimStatus[] Open = [ClaimStatus.New, ClaimStatus.InReview, ClaimStatus.Settled];
+ 
+     public async Task<OverviewResponse> GetAsync(CancellationToken cancellationToken)
+     {

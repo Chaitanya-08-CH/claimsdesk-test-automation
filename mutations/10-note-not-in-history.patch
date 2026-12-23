@@ -1,0 +1,12 @@
+diff --git a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+index bb11bd4..0eba3f1 100644
+--- a/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
++++ b/src/ClaimsDesk.Api/Features/Claims/ClaimCommands.cs
+@@ -157,7 +157,6 @@ public sealed class ClaimCommands(AppDbContext db, ClaimQueries queries, TimePro
+             CreatedAt = now,
+         };
+         db.ClaimNotes.Add(note);
+-        Record(claimId, current, ClaimEventType.NoteAdded, new ClaimEventData { NoteId = note.Id });
+         await db.SaveChangesAsync(cancellationToken);
+ 
+         var author = await db.Users.Where(u => u.Id == current.Id)

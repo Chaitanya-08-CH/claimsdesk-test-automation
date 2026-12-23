@@ -1,5 +1,5 @@
 {
   "description": "A deactivated user stays signed in",
   "requirement": "FR12",
-  "tests": []
+  "tests": ["managing users › a deactivated user is signed out at once and cannot sign in again"]
 }

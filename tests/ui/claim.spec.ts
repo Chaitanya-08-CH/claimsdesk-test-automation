@@ -75,7 +75,9 @@ test.describe('a claim page', { tag: '@ui' }, () => {
       await build.tryAssign(made, team.owner);
 
       await claim.assign(team.other.me?.displayName ?? '');
-      await claim.dialog.getByRole('button', { name: 'Reload claim' }).click();
+      const reload = claim.dialog.getByRole('button', { name: 'Reload claim' });
+      await expect(reload, 'the way out of an edit conflict').toBeVisible();
+      await reload.click();
 
       await expect(claim.dialog).toBeHidden();
       await expect(claim.facts).toContainText(team.owner.me?.displayName ?? '');

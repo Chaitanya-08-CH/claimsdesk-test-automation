@@ -1,5 +1,8 @@
 {
   "description": "The overview counts settled claims as open",
   "requirement": "FR11",
-  "tests": []
+  "tests": [
+    "overview › each step changes the figures by exactly one claim or payment",
+    "overview › the figures agree with the claims list"
+  ]
 }

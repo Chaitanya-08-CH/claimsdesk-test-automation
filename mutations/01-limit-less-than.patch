@@ -1,0 +1,13 @@
+diff --git a/src/ClaimsDesk.Api/Domain/Payment.cs b/src/ClaimsDesk.Api/Domain/Payment.cs
+index 9c36ad0..18a1e0e 100644
+--- a/src/ClaimsDesk.Api/Domain/Payment.cs
++++ b/src/ClaimsDesk.Api/Domain/Payment.cs
+@@ -27,7 +27,7 @@ public sealed class Payment
+             return RuleError.CoverageExceeded;
+         }
+ 
+-        if (Amount <= adjusterLimit)
++        if (Amount < adjusterLimit)
+         {
+             Status = PaymentStatus.Approved;
+             DecidedAt = RequestedAt;

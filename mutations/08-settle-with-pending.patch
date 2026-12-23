@@ -1,0 +1,16 @@
+diff --git a/src/ClaimsDesk.Api/Domain/Claim.cs b/src/ClaimsDesk.Api/Domain/Claim.cs
+index 991653e..f79c086 100644
+--- a/src/ClaimsDesk.Api/Domain/Claim.cs
++++ b/src/ClaimsDesk.Api/Domain/Claim.cs
+@@ -47,11 +47,6 @@ public sealed class Claim
+             return RuleError.InvalidTransition("Only a claim in review can be settled.");
+         }
+ 
+-        if (payments.Pending > 0)
+-        {
+-            return RuleError.PaymentPending;
+-        }
+-
+         return payments.Approved > 0 ? null : RuleError.PaymentRequired;
+     }
+ 

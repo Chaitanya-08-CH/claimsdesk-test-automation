@@ -1,5 +1,8 @@
 {
   "description": "Adjusters can reopen a finished claim",
   "requirement": "FR3",
-  "tests": []
+  "tests": [
+    "permissions › POST /claims/{id}/reopen as the owning adjuster: 403",
+    "permissions › POST /claims/{id}/reopen as another adjuster: 403"
+  ]
 }

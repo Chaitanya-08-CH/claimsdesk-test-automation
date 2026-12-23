@@ -1,5 +1,5 @@
 {
   "description": "The policy search returns the policyholder's email address",
   "requirement": "FR1",
-  "tests": []
+  "tests": ["finding a policy › does not return contact details"]
 }

@@ -1,5 +1,5 @@
 {
   "description": "After an edit conflict the page offers no way to load the latest version",
   "requirement": "FR4",
-  "tests": []
+  "tests": ["a claim page › an old page cannot overwrite a newer change and offers to reload"]
 }

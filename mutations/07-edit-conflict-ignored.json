@@ -1,5 +1,8 @@
 {
   "description": "An edit based on an old version of a claim is saved over the newer one",
   "requirement": "FR4",
-  "tests": []
+  "tests": [
+    "edit conflicts › a change based on an old version is refused and changes nothing",
+    "edit conflicts › two changes at the same moment: exactly one wins"
+  ]
 }

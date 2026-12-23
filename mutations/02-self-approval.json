@@ -1,5 +1,5 @@
 {
   "description": "A person can approve a payment they requested before they became a manager",
   "requirement": "FR8",
-  "tests": []
+  "tests": ["deciding on a payment › a manager cannot approve or reject a payment they requested"]
 }
