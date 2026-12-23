@@ -1,0 +1,5 @@
+{
+  "description": "The policy search returns the policyholder's email address",
+  "requirement": "FR1",
+  "tests": []
+}

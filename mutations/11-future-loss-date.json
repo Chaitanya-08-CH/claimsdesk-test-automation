@@ -1,0 +1,5 @@
+{
+  "description": "A loss date in the future is accepted",
+  "requirement": "FR1",
+  "tests": []
+}

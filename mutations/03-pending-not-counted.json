@@ -1,0 +1,5 @@
+{
+  "description": "Payments waiting for approval are left out of the coverage total",
+  "requirement": "FR7",
+  "tests": []
+}

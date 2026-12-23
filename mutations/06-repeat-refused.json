@@ -1,0 +1,5 @@
+{
+  "description": "Sending the same payment request again is refused instead of returning the first payment",
+  "requirement": "FR9",
+  "tests": []
+}

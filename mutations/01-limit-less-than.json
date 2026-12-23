@@ -1,0 +1,5 @@
+{
+  "description": "A payment exactly at the adjuster's limit is sent for approval, because the check uses \"less than\" instead of \"at or below\"",
+  "requirement": "FR6",
+  "tests": []
+}

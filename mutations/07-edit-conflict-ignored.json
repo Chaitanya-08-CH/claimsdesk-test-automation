@@ -1,0 +1,5 @@
+{
+  "description": "An edit based on an old version of a claim is saved over the newer one",
+  "requirement": "FR4",
+  "tests": []
+}

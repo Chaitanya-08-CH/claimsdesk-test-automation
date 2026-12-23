@@ -1,0 +1,5 @@
+{
+  "description": "Adding a note is not recorded in the claim's history",
+  "requirement": "FR10",
+  "tests": []
+}

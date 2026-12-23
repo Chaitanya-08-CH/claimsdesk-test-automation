@@ -1,0 +1,5 @@
+{
+  "description": "A person can approve a payment they requested before they became a manager",
+  "requirement": "FR8",
+  "tests": []
+}

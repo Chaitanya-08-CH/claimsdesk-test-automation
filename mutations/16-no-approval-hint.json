@@ -1,0 +1,5 @@
+{
+  "description": "The payment form no longer says that a manager must approve a large amount",
+  "requirement": "FR6",
+  "tests": []
+}

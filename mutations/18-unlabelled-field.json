@@ -1,0 +1,5 @@
+{
+  "description": "The search field on the claims list has no label",
+  "requirement": "NFR4",
+  "tests": []
+}

@@ -1,0 +1,5 @@
+{
+  "description": "A claim can be settled while a payment still waits for approval",
+  "requirement": "FR3",
+  "tests": []
+}
