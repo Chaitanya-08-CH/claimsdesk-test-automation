@@ -1,0 +1,86 @@
+[
+  {
+    "id": "FR1",
+    "text": "A claim needs a policy, type (auto or property), loss date and description. The loss date must be inside the policy period and not in the future."
+  },
+  {
+    "id": "FR2",
+    "text": "Claim numbers look like `CLM-2026-000123` and are never reused."
+  },
+  {
+    "id": "FR3",
+    "text": "Only these status changes are allowed:"
+  },
+  {
+    "id": "FR4",
+    "text": "If two people edit the same claim, the second save is refused with a clear message. Nothing is silently overwritten."
+  },
+  {
+    "id": "FR5",
+    "text": "A payment has a payee, an amount above zero with two decimals, and a reason. It can be requested only while the claim is InReview, by its assigned adjuster."
+  },
+  {
+    "id": "FR6",
+    "text": "If the amount is at or below the adjuster's limit, the payment is approved automatically. Otherwise it is PendingApproval."
+  },
+  {
+    "id": "FR7",
+    "text": "Approved plus pending payments on a claim can never exceed the policy's coverage limit."
+  },
+  {
+    "id": "FR8",
+    "text": "A manager approves or rejects a pending payment. Nobody can approve their own request. Rejecting needs a reason."
+  },
+  {
+    "id": "FR9",
+    "text": "Sending the same request twice creates one payment."
+  },
+  {
+    "id": "FR10",
+    "text": "Every status change, assignment, note and payment event is recorded with who and when, and cannot be edited."
+  },
+  {
+    "id": "FR11",
+    "text": "The manager overview shows open claims by status, open claims older than 30 days, and payments waiting for approval."
+  },
+  {
+    "id": "FR12",
+    "text": "An admin can create, edit and deactivate users. A deactivated user is signed out on the next request."
+  },
+  {
+    "id": "FR13",
+    "text": "The last active admin cannot be deactivated or change role."
+  },
+  {
+    "id": "FR14",
+    "text": "Anyone can change their own password, which signs out their other devices."
+  },
+  {
+    "id": "FR15",
+    "text": "An admin can set a new password for someone who forgot theirs."
+  },
+  {
+    "id": "FR16",
+    "text": "A warning appears 5 minutes before an idle session ends."
+  },
+  {
+    "id": "NFR1",
+    "text": "95% of list requests finish in under 300 ms with 10,000 claims on a laptop."
+  },
+  {
+    "id": "NFR2",
+    "text": "Money is stored as exact decimals, in US dollars only."
+  },
+  {
+    "id": "NFR3",
+    "text": "Starts with one Docker command."
+  },
+  {
+    "id": "NFR4",
+    "text": "Meets WCAG 2.2 AA."
+  },
+  {
+    "id": "NFR5",
+    "text": "Works from 360 px wide screens up."
+  }
+]

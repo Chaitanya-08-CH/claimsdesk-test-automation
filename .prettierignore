@@ -1,0 +1,8 @@
+node_modules
+package-lock.json
+.claimsdesk
+results
+test-results
+playwright-report
+site
+*.md

@@ -1,0 +1,7 @@
+node_modules/
+.claimsdesk/
+.env
+results/
+test-results/
+playwright-report/
+site/
