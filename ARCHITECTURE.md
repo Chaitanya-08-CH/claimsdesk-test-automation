@@ -46,7 +46,7 @@ tests/
   quiet/        tests that need ClaimsDesk to themselves
   unit/         tests of this project's own code
 src/
-  api/          typed client, contract check, known bugs
+  api/          typed client, contract check
   app/          starts ClaimsDesk, runs the bug check and the speed test
   data/         builders and the permission table
   fixtures/     roles, clients, pages

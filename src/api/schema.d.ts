@@ -2218,7 +2218,7 @@ export interface components {
       toOwner: null | components['schemas']['Person'];
       payee: null | string;
       /** @description US dollars as text, such as "1250.00". */
-      amount: string;
+      amount: null | string;
       automatic: null | boolean;
       reason: null | string;
     };

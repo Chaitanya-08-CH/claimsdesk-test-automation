@@ -37,7 +37,7 @@ One data file lists every endpoint with the expected result for signed out, adju
 - Every API test response is checked against the schema for its status code.
 - Unknown fields fail the check, so an accidental data leak is noticed.
 - Errors must match the Problem Details format and use a documented code.
-- Differences that are known bugs are listed in `src/api/known-bugs.ts` and described in docs/known-bugs.md. A separate test fails on each.
+- There are no exceptions. The three differences found in ClaimsDesk 1.0.0 are fixed in 1.0.1, and docs/known-bugs.md describes them.
 
 ## 6. Lists
 

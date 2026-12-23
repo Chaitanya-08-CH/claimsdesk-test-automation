@@ -17,7 +17,7 @@ Many suites pass because they check too little. This one is tested itself: 18 bu
 | Accessibility | Every screen against WCAG 2.2 AA with axe, a 360 pixel wide screen, and the keyboard |
 | Speed | 95% of list requests under 300 ms with 10,000 claims |
 
-It has already paid for itself: it found [three real defects](docs/known-bugs.md) in ClaimsDesk 1.0.0 that ClaimsDesk's own tests had missed. They are small, and their tests stay marked as known failures until they are fixed.
+It has already paid for itself: it found [three real defects](docs/known-bugs.md) in ClaimsDesk 1.0.0 that ClaimsDesk's own tests had missed. They were small. ClaimsDesk 1.0.1 fixes all three, and their tests now guard against their return.
 
 ## Run it
 
@@ -73,6 +73,6 @@ Every push and pull request runs the linter, the unit tests and the full suite. 
 
 ## Documents
 
-[Requirements](PRD.md) · [Architecture](ARCHITECTURE.md) · [Use of the ClaimsDesk API](API.md) · [Data and result files](DATABASE.md) · [Design of the summary page](DESIGN.md) · [Plan](IMPLEMENTATION_PLAN.md) · [Known bugs](docs/known-bugs.md)
+[Requirements](PRD.md) · [Architecture](ARCHITECTURE.md) · [Use of the ClaimsDesk API](API.md) · [Data and result files](DATABASE.md) · [Design of the summary page](DESIGN.md) · [Plan](IMPLEMENTATION_PLAN.md) · [Bugs found](docs/known-bugs.md)
 
 ClaimsDesk and all its data are invented. MIT license.

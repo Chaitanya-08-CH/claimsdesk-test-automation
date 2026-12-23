@@ -171,7 +171,7 @@ function attention(results: TestResult[], repository: string) {
   return (
     `<h3>Flaky: passed only on a second try</h3>${list('flaky')}` +
     `<h3>Known: ClaimsDesk has the bug, and the test shows it</h3>${list('known')}` +
-    `<p><a href="${escape(repository)}/blob/main/docs/known-bugs.md">Description of the known bugs</a></p>`
+    `<p><a href="${escape(repository)}/blob/main/docs/known-bugs.md">Bugs found in ClaimsDesk</a></p>`
   );
 }
 

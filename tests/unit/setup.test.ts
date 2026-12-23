@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { operations } from '../../src/api/contract.ts';
 import { contractProblems } from '../../src/api/contract.ts';
-import { isKnown } from '../../src/api/known-bugs.ts';
 import { checkHost } from '../../src/app/hosts.ts';
 import { cents, dollars } from '../../src/data/builders.ts';
 import { permissions } from '../../src/data/permissions.ts';
@@ -84,12 +83,4 @@ test('an undescribed status, a wrong content type and an unknown error code are 
   assert.match(checkPolicies({}, 500).join(), /status 500 is not described/);
   assert.match(checkPolicies([], 200, 'text/html').join(), /content type/);
   assert.match(checkPolicies({ ...problem, code: 'oops' }, 401, errorType).join(), /"oops"/);
-});
-
-test('only the listed bugs are treated as known', () => {
-  const noType = "body must have required property 'type'";
-  assert.equal(isKnown('/claims/1/start', 428, noType), true);
-  assert.equal(isKnown('/claims/1/start', 409, noType), false);
-  assert.equal(isKnown('/claims/1/events', 200, '/0/amount must be string'), true);
-  assert.equal(isKnown('/claims/1/events', 200, '/0/payee must be string'), false);
 });

@@ -1,6 +1,5 @@
 import { expect, request, type APIRequestContext } from '@playwright/test';
 import { contractProblems } from './contract.ts';
-import { isKnown } from './known-bugs.ts';
 import type { components } from './schema.d.ts';
 
 export type Schemas = components['schemas'];
@@ -13,8 +12,6 @@ export interface Reply<T> {
   code: string | undefined;
   /** Messages beside form fields, when validation failed. */
   fields: Record<string, string[]>;
-  /** Differences from the description that docs/known-bugs.md lists. */
-  knownProblems: string[];
 }
 
 export interface SendOptions {
@@ -102,10 +99,8 @@ export class ApiClient {
         `${options.body === undefined ? '' : ` ${JSON.stringify(options.body, hideSecrets)}`}` +
         `\n  ${status} ${JSON.stringify(body, hideSecrets)?.slice(0, 2000) ?? ''}`,
     );
-    const problems = contractProblems(method, path, status, type, body);
-    const knownProblems = problems.filter((p) => isKnown(path, status, p));
     expect(
-      problems.filter((p) => !knownProblems.includes(p)),
+      contractProblems(method, path, status, type, body),
       `the answer to ${method} ${path} should match the published API description`,
     ).toEqual([]);
 
@@ -116,7 +111,6 @@ export class ApiClient {
       body,
       code: status >= 400 ? problem?.code : undefined,
       fields: (status >= 400 && problem?.errors) || {},
-      knownProblems,
     };
   }
 
